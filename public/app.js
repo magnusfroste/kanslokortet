@@ -13,9 +13,9 @@ const S = {
 
 let duk, ctx, scen;
 
-function tala(text) {
+function tala(text, klar) {
   if (!S.ljud || !text) return;
-  if (window.__rost && window.__rost(text)) return;
+  if (window.__rost && window.__rost(text, false, klar)) return;
   console.warn('saknar mp3:', text);
 }
 
@@ -319,8 +319,17 @@ function startaNiva(nr, tyst) {
   $('#nivaKnapp').textContent = niva().namn;
   $('#ruta').hidden = true;
   $('#stjarnText').textContent = S.stjarnor[nr];
-  startaBild(tyst);
-  if (!tyst) setTimeout(function () { tala(niva().intro); }, 900);
+  startaBild(true);
+  if (!tyst) {
+    let sagt = false;
+    const fragaNu = function () {
+      if (sagt) return;
+      sagt = true;
+      if (S.niva === nr && S.i === 0 && !S.klar) tala(uppgift().fraga);
+    };
+    tala(niva().intro, fragaNu);
+    setTimeout(fragaNu, 5600); /* reserv om enheten inte skickar ended */
+  }
 }
 
 function kolla(k) {

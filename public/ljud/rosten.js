@@ -23,7 +23,7 @@
   window.__rostStopp = stopp;
   window.__rostFinns = function (text) { return !!(text && ROST[text.trim()]); };
 
-  window.__rost = function (text, nu) {
+  window.__rost = function (text, nu, klar) {
     if (!text) return false;
     var id = ROST[String(text).trim()];
     if (!id) return false;
@@ -31,6 +31,7 @@
     try {
       var a = new Audio('ljud/' + id + '.mp3');
       a.preload = 'auto';
+      a.onended = function () { if (inne === a) inne = null; if (typeof klar === 'function') klar(); };
       inne = a;
       senast = Date.now();
       var p = a.play();

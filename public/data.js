@@ -8,7 +8,7 @@
   var nivaer = [
     {
       nr: 1, namn: 'Nivå 1',
-      intro: 'Nivå 1. Titta på den som är ledsen. Vad gör du?',
+      intro: 'Nivå 1. Titta på den som är ledsen.',
       uppgifter: [
         {
           scen: { namn: 'Alma', kansla: 'ledsen', prop: 'glass' },
@@ -94,7 +94,7 @@
     },
     {
       nr: 2, namn: 'Nivå 2',
-      intro: 'Nivå 2. Turas om, säga till och lyssna. Vad gör du?',
+      intro: 'Nivå 2. Turas om och säga till.',
       uppgifter: [
         {
           scen: { namn: 'Ella', kansla: 'arg', prop: 'gunga' },
@@ -180,7 +180,7 @@
     },
     {
       nr: 3, namn: 'Nivå 3',
-      intro: 'Nivå 3. Stå upp för andra. Vad gör du?',
+      intro: 'Nivå 3. Stå upp för andra.',
       uppgifter: [
         {
           scen: { namn: 'Noah', kansla: 'ledsen', prop: 'tvabar' },
