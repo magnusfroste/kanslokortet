@@ -8,14 +8,14 @@ const $ = (s) => document.querySelector(s);
 
 const S = {
   niva: 0, i: 0, stjarnor: [0, 0, 0], ljud: true, fel: 0, hintad: false,
-  klar: false, svarat: false, samling: 0
+  klar: false, svarat: false, samling: 0, tur: 0
 };
 
 let duk, ctx, scen;
 
-function tala(text, klar) {
+function tala(text) {
   if (!S.ljud || !text) return;
-  if (window.__rost && window.__rost(text, false, klar)) return;
+  if (window.__rost && window.__rost(text)) return;
   console.warn('saknar mp3:', text);
 }
 
@@ -302,6 +302,7 @@ function startaBild(tyst) {
   S.hintad = false;
   S.klar = false;
   S.svarat = false;
+  S.tur += 1;
   $('#fragText').textContent = u.fraga;
   $('#svarText').textContent = '';
   $('#svarText').className = '';
@@ -327,8 +328,8 @@ function startaNiva(nr, tyst) {
       sagt = true;
       if (S.niva === nr && S.i === 0 && !S.klar) tala(uppgift().fraga);
     };
-    tala(niva().intro, fragaNu);
-    setTimeout(fragaNu, 5600); /* reserv om enheten inte skickar ended */
+    tala(niva().intro);
+    window.__rostNar(fragaNu); /* frågan när rösten har läst klart introt */
   }
 }
 
@@ -352,14 +353,20 @@ function kolla(k) {
     tala(u.svar[k]);
     skicka('round_done', Math.round((S.samling / D.ANTAL) * 100));
     layout();
+    /* vidare först när rösten har läst klart – och bara om barnet är kvar på samma bild */
+    const tur = S.tur;
     setTimeout(function () {
+      if (tur !== S.tur) return;
       $('#kotte').className = '';
       $('#kotte').innerHTML = kotten('glad');
-      if ($('#spel').hidden) return;
-      if (!S.klar) return;
-      S.i += 1;
-      if (S.i >= niva().uppgifter.length) return klartNiva();
-      startaBild();
+      window.__rostNar(function () {
+        if (tur !== S.tur) return;
+        if ($('#spel').hidden) return;
+        if (!S.klar) return;
+        S.i += 1;
+        if (S.i >= niva().uppgifter.length) return klartNiva();
+        startaBild();
+      });
     }, 2200);
   } else {
     S.fel += 1;
